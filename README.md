@@ -9,6 +9,8 @@ Record who changed what, and when, in a NestJS application. Commit manual busine
 application writes and query tenant-scoped history on PostgreSQL or SQL Server. PostgreSQL also
 supports automatic before/after diffs, export, and delivery to external services.
 
+[Run the role change example](https://nestarc.dev/packages/audit-log/quickstart) to compare manual and automatic records, or [configure audit logging in an existing NestJS app](https://nestarc.dev/packages/audit-log/installation).
+
 The Quick Start and release examples target **`@nestarc/audit-log@0.9.0`** and pin that version.
 Version 0.9.0 adds optional [atomic Outbox delivery](#atomic-outbox-delivery): business data, audit
 records, and delivery events commit together, with stable identities for consumer deduplication.
