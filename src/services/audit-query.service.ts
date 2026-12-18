@@ -76,10 +76,10 @@ export class AuditQueryService {
       baseConditions.push(Prisma.sql!`result = ${options.result}`);
     }
     if (options.from) {
-      baseConditions.push(Prisma.sql!`created_at >= ${options.from}`);
+      baseConditions.push(Prisma.sql!`created_at >= ${options.from.toISOString()}::timestamptz`);
     }
     if (options.to) {
-      baseConditions.push(Prisma.sql!`created_at <= ${options.to}`);
+      baseConditions.push(Prisma.sql!`created_at <= ${options.to.toISOString()}::timestamptz`);
     }
 
     const entryConditions = [...baseConditions];
@@ -101,7 +101,7 @@ export class AuditQueryService {
         SELECT id, tenant_id AS "tenantId", actor_id AS "actorId",
                actor_type AS "actorType", actor_ip AS "actorIp",
                action, target_type AS "targetType", target_id AS "targetId",
-               source, changes, metadata, result, created_at AS "createdAt",
+               source, changes, metadata, result, created_at AT TIME ZONE 'UTC' AS "createdAt",
                to_char(created_at AT TIME ZONE 'UTC',
                        'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "cursorTs"
         FROM ${this.tableRef} ${where}
@@ -112,7 +112,7 @@ export class AuditQueryService {
         SELECT id, tenant_id AS "tenantId", actor_id AS "actorId",
                actor_type AS "actorType", actor_ip AS "actorIp",
                action, target_type AS "targetType", target_id AS "targetId",
-               source, changes, metadata, result, created_at AS "createdAt",
+               source, changes, metadata, result, created_at AT TIME ZONE 'UTC' AS "createdAt",
                to_char(created_at AT TIME ZONE 'UTC',
                        'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "cursorTs"
         FROM audit_logs ${where}
@@ -182,7 +182,7 @@ export class AuditQueryService {
         SELECT id, tenant_id AS "tenantId", actor_id AS "actorId",
                actor_type AS "actorType", actor_ip AS "actorIp",
                action, target_type AS "targetType", target_id AS "targetId",
-               source, changes, metadata, result, created_at AS "createdAt"
+               source, changes, metadata, result, created_at AT TIME ZONE 'UTC' AS "createdAt"
         FROM ${this.tableRef} ${where}
         LIMIT 1
       `
@@ -190,7 +190,7 @@ export class AuditQueryService {
         SELECT id, tenant_id AS "tenantId", actor_id AS "actorId",
                actor_type AS "actorType", actor_ip AS "actorIp",
                action, target_type AS "targetType", target_id AS "targetId",
-               source, changes, metadata, result, created_at AS "createdAt"
+               source, changes, metadata, result, created_at AT TIME ZONE 'UTC' AS "createdAt"
         FROM audit_logs ${where}
         LIMIT 1
       `;

@@ -100,7 +100,7 @@ export class AuditScanService {
           SELECT id, tenant_id AS "tenantId", actor_id AS "actorId",
                  actor_type AS "actorType", actor_ip AS "actorIp",
                  action, target_type AS "targetType", target_id AS "targetId",
-                 source, changes, metadata, result, created_at AS "createdAt",
+                 source, changes, metadata, result, created_at AT TIME ZONE 'UTC' AS "createdAt",
                  to_char(created_at AT TIME ZONE 'UTC',
                          'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "cursorTs"
           FROM ${this.tableRef} ${where}
@@ -111,7 +111,7 @@ export class AuditScanService {
           SELECT id, tenant_id AS "tenantId", actor_id AS "actorId",
                  actor_type AS "actorType", actor_ip AS "actorIp",
                  action, target_type AS "targetType", target_id AS "targetId",
-                 source, changes, metadata, result, created_at AS "createdAt",
+                 source, changes, metadata, result, created_at AT TIME ZONE 'UTC' AS "createdAt",
                  to_char(created_at AT TIME ZONE 'UTC',
                          'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "cursorTs"
           FROM audit_logs ${where}
@@ -175,10 +175,10 @@ export class AuditScanService {
       conditions.push(Prisma.sql!`target_id = ${options.targetId}`);
     }
     if (options.from) {
-      conditions.push(Prisma.sql!`created_at >= ${options.from}`);
+      conditions.push(Prisma.sql!`created_at >= ${options.from.toISOString()}::timestamptz`);
     }
     if (options.to) {
-      conditions.push(Prisma.sql!`created_at <= ${options.to}`);
+      conditions.push(Prisma.sql!`created_at <= ${options.to.toISOString()}::timestamptz`);
     }
     if (options.after) {
       const after = decodeAuditCursor(options.after);

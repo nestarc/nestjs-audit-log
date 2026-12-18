@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Derive the `excludeRoutes` object type from the public NestJS middleware API so
+  strict NodeNext consumers on NestJS 12 can resolve the packaged declarations.
+  The NestJS 12 installation test now checks valid and invalid route types.
+- Keep PostgreSQL query and scan date ranges and returned timestamps in UTC when
+  Prisma runs in a database session with a different time zone.
+- Refresh the development lockfile for NestJS 12.7.3, its Express adapter,
+  Prisma 7.10.1 and related build and test dependencies.
+
 ## [0.9.0] - 2026-11-15
 
 ### Added

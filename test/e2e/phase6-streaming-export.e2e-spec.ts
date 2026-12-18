@@ -209,6 +209,34 @@ describe('Phase 6 tenant-scoped streaming export E2E', () => {
     expect(entries.map((entry) => entry.id)).toEqual([uuid(3), uuid(5)]);
   });
 
+  it('keeps query, scan and lookup instants stable in a non-UTC database session', async () => {
+    await seed(tenantRows());
+    await prisma.$transaction(async (tx) => {
+      await tx.$executeRawUnsafe("SET LOCAL TIME ZONE 'Asia/Seoul'");
+      const scoped = new AuditService({
+        prisma: tx,
+        actorExtractor: () => ({ id: null, type: 'system' }),
+        tableName: TABLE,
+        prismaModule,
+      });
+      const range = {
+        tenantId: 'tenant-1',
+        from: new Date('2026-08-21T21:00:02.000+09:00'),
+        to: new Date('2026-08-21T12:00:02.999Z'),
+      };
+      const { entries, total } = await scoped.query(range);
+      expect(total).toBe(1);
+      expect(entries.map((entry) => entry.id)).toEqual([uuid(3)]);
+      const scanned = [];
+      for await (const page of scoped.scan(range)) scanned.push(...page.entries);
+      expect(scanned.map((entry) => entry.id)).toEqual([uuid(3)]);
+      const record = await scoped.getById(uuid(3), { tenantId: range.tenantId });
+      for (const entry of [entries[0], scanned[0], record]) {
+        expect(entry?.createdAt.toISOString()).toBe('2026-08-21T12:00:02.000Z');
+      }
+    });
+  });
+
   it('streams CSV v1 with canonical JSON, RFC 4180 escaping, and formula defense', async () => {
     await seed([
       {

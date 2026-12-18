@@ -46,6 +46,8 @@ try {
       '@prisma/client',
       'reflect-metadata',
       'rxjs',
+      'typescript',
+      '@types/node',
     ].map((packageName) => [packageName, installedVersion(packageName)]),
   );
   if (!versions['@nestjs/core'].startsWith('12.')) {
@@ -63,6 +65,31 @@ try {
     ],
     consumerDirectory,
   );
+
+  // Check the declarations inside the isolated consumer, including dependencies.
+  // Loading the CommonJS entry alone cannot catch an unresolvable type import.
+  fs.writeFileSync(
+    path.join(consumerDirectory, 'consumer.ts'),
+    [
+      "import type { AuditLogModuleOptions } from '@nestarc/audit-log';",
+      "import { RequestMethod } from '@nestjs/common';",
+      "type Routes = NonNullable<AuditLogModuleOptions['excludeRoutes']>;",
+      "const routes: Routes = [{ path: 'health', method: RequestMethod.GET, version: '1' }];",
+      "// @ts-expect-error A route must specify an HTTP method.",
+      "routes.push({ path: 'health' });",
+      "// @ts-expect-error The audit option only accepts route objects.",
+      "routes.push('health');",
+    ].join('\n'),
+  );
+  const typecheck = spawnSync(
+    process.execPath,
+    [
+      'node_modules/typescript/bin/tsc', '--noEmit', '--strict', '--target', 'ES2022',
+      '--module', 'NodeNext', '--moduleResolution', 'NodeNext', '--types', 'node', 'consumer.ts',
+    ],
+    { cwd: consumerDirectory, encoding: 'utf8', stdio: 'inherit' },
+  );
+  assertCommandSucceeded(typecheck, 'strict NodeNext declaration check');
 
   const smokeResult = spawnSync(
     process.execPath,
@@ -92,7 +119,8 @@ try {
 }
 
 function installedVersion(packageName) {
-  let directory = path.dirname(require.resolve(packageName, {
+  const entry = packageName.startsWith('@types/') ? `${packageName}/package.json` : packageName;
+  let directory = path.dirname(require.resolve(entry, {
     paths: [repositoryRoot],
   }));
 

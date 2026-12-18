@@ -1,8 +1,11 @@
-import { ModuleMetadata } from '@nestjs/common';
-import { RouteInfo } from '@nestjs/common/interfaces';
+import type { MiddlewareConsumer, ModuleMetadata } from '@nestjs/common';
 import { ActorExtractor } from './actor.interface';
 import { AuditSharedOptions, AuditOperationEvent } from './audit-shared-options.interface';
 import { PrismaModuleLike } from '../prisma/prisma-namespace';
+
+// Derive the route object from Nest's public middleware API on Nest 10, 11 and 12.
+type MiddlewareConfig = ReturnType<MiddlewareConsumer['apply']>;
+type RouteInfo = Exclude<Parameters<MiddlewareConfig['exclude']>[number], string>;
 
 export interface AuditLogModuleOptions extends AuditSharedOptions {
   prisma: any;
