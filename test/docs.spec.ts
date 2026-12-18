@@ -262,10 +262,10 @@ describe('documentation gates', () => {
     const readme = read('README.md');
     const changelog = read('CHANGELOG.md');
 
-    expect(packageJson.version).toBe('0.9.0');
+    expect(packageJson.version).toBe('0.9.1');
     expect(packageLock.version).toBe(packageJson.version);
     expect(packageLock.packages['']?.version).toBe(packageJson.version);
-    expect(changelog).toContain(`## [${packageJson.version}] - 2026-11-15`);
+    expect(changelog).toContain(`## [${packageJson.version}] - 2026-12-18`);
     expect(documentedVersion).toBe(packageJson.version);
     expect(changelog).toContain('## [0.7.1] - 2026-10-25');
     expect(changelog).toContain('## [0.7.0] - 2026-09-29');

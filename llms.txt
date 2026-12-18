@@ -2,7 +2,7 @@
 
 > NestJS audit logging with PostgreSQL change tracking and transactional manual logging for PostgreSQL and SQL Server.
 
-Documents @nestarc/audit-log release target 0.9.0; the Quick Start targets that version.
+Documents @nestarc/audit-log release target 0.9.1; the Quick Start targets that version.
 This does not establish npm publication; use the local tarball procedure before registry availability.
 actorRequired and defineAuditConfig were introduced in 0.7.0. Locally packed candidates remain distinct
 from the registry artifact even when their versions match. Check the installed package source,
@@ -25,7 +25,7 @@ and future npm packages; use the linked release snapshot for these guides.
 - [Adoption guide](https://github.com/nestarc/nestjs-audit-log/blob/v0.8.0/docs/adoption-guide.md): manual events, one-model tracking, role changes, authorized reads, and verification.
 - [Agent usage guide](https://github.com/nestarc/nestjs-audit-log/blob/v0.8.0/docs/agent-guide.md): version boundaries and implementation recipes.
 - [Runnable example](examples/quick-start/README.md): Nest HTTP, Prisma generation, migrations, and smoke verification.
-- [SQL Server runnable example](examples/sql-server-quick-start/README.md): 0.9.0 manual logging, rollback, actor/tenant policy, masking, and authorized history access.
+- [SQL Server runnable example](examples/sql-server-quick-start/README.md): 0.9.1 manual logging, rollback, actor/tenant policy, masking, and authorized history access.
 - [API reference](https://github.com/nestarc/nestjs-audit-log/blob/v0.8.0/docs/api-reference.md): public configuration and return contracts.
 - [Transactions](https://github.com/nestarc/nestjs-audit-log/blob/v0.8.0/docs/transactions.md): atomic-required, unsupported operations, and lifecycle integration.
 - [Actor and tenancy](https://github.com/nestarc/nestjs-audit-log/blob/v0.8.0/docs/context-and-tenancy.md): authenticated actors, jobs, and explicit query scope.
@@ -53,7 +53,7 @@ by tenant/audit ID. This is not an exactly-once or commit-order contract, histor
 or SQL Server Outbox integration. No Outbox runtime dependency is loaded by audit-log itself.
 
 - [Delivery contract](README.md#atomic-outbox-delivery)
-- [Runnable audit-log 0.9.0 + Outbox 0.4.1](examples/atomic-outbox/README.md): registry installation
+- [Runnable audit-log 0.9.1 + Outbox 0.4.1](examples/atomic-outbox/README.md): registry installation
   after publication or an explicitly selected candidate tarball, two tenants, rollback, producer loss
   after commit, lost ACK redelivery, and durable receiver deduplication.
 

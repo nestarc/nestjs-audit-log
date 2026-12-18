@@ -11,7 +11,7 @@ supports automatic before/after diffs, export, and delivery to external services
 
 [Run the role change example](https://nestarc.dev/packages/audit-log/quickstart) to compare manual and automatic records, or [configure audit logging in an existing NestJS app](https://nestarc.dev/packages/audit-log/installation).
 
-The Quick Start and release examples target **`@nestarc/audit-log@0.9.0`** and pin that version.
+The Quick Start and release examples target **`@nestarc/audit-log@0.9.1`** and pin that version.
 Version 0.9.0 adds optional [atomic Outbox delivery](#atomic-outbox-delivery): business data, audit
 records, and delivery events commit together, with stable identities for consumer deduplication.
 See [CHANGELOG](CHANGELOG.md) for release differences. The [0.8.0 feature guide](https://github.com/nestarc/nestjs-audit-log/blob/v0.8.0/docs/product-quality.md)
@@ -89,10 +89,10 @@ The [runnable schema](examples/quick-start/prisma/schema.prisma) provides that m
 
 ### 1. Install and generate Prisma
 
-In your existing NestJS application, install version 0.9.0 and Prisma 7 runtime dependencies:
+In your existing NestJS application, install version 0.9.1 and Prisma 7 runtime dependencies:
 
 ```bash
-npm install --save-exact @nestarc/audit-log@0.9.0
+npm install --save-exact @nestarc/audit-log@0.9.1
 npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 npm install --save-dev prisma@7
 ```
@@ -413,7 +413,7 @@ The optional PostgreSQL compatibility fixture verifies this last-known-good publ
 | `@nestarc/soft-delete` | `0.7.3` |
 | Runtime lane | Node 24, NestJS 11.1.18, Prisma 7.9.1, PostgreSQL 16 |
 
-This is a coordinated integration test tuple, not the full peer-support matrix or proof of 0.9.0
+This is a coordinated integration test tuple, not the full peer-support matrix or proof of 0.9.1
 integration support. Standalone audit-log CI and publication do not depend on this optional
 soft-delete integration; core validation, packed documentation consumers and MSSQL checks remain required.
 
@@ -429,7 +429,7 @@ artifact checks and the separate release procedure.
 ## Atomic Outbox delivery
 
 Introduced in **0.9.0**, `createOutboxAuditDelivery()` adds opt-in delivery for **PostgreSQL**.
-Use the [runnable Outbox example](examples/atomic-outbox/README.md) with exact audit-log 0.9.0 and
+Use the [runnable Outbox example](examples/atomic-outbox/README.md) with exact audit-log 0.9.1 and
 Outbox 0.4.1. It includes separate registry and locally packed candidate installation paths;
 use the candidate path until registry publication has been verified.
 

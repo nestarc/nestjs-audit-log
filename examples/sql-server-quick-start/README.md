@@ -1,6 +1,6 @@
 # SQL Server: first trustworthy manual event
 
-This standalone example targets **`@nestarc/audit-log@0.9.0`**, SQL Server 2025,
+This standalone example targets **`@nestarc/audit-log@0.9.1`**, SQL Server 2025,
 Prisma CLI/client/MSSQL adapter **7.10.0**, and NestJS 12.0.1. Registry installation is for after
 publication; before publication, use the [candidate procedure](#verify-a-candidate-before-publication).
 The example creates an invoice and its audit event in one transaction, verifies the stored event,
@@ -26,7 +26,7 @@ npm run db:setup
 npm run smoke
 ```
 
-These registry commands do not require a library checkout build once 0.9.0 is published.
+These registry commands do not require a library checkout build once 0.9.1 is published.
 
 Keep the generated lockfile and use `npm ci` for repeat installs. `db:setup` applies the included
 business migration, generates Prisma, builds the example, and installs the audit table with
@@ -82,7 +82,7 @@ The example does not delete append-only audit records or drop caller-owned resou
 
 ## Verify a candidate before publication
 
-The default dependency pins the 0.9.0 release target. Before it is published, copy this directory
+The default dependency pins the 0.9.1 release target. Before it is published, copy this directory
 separately and install the prepared tarball **before** resolving the remaining dependencies:
 
 ```sh
@@ -95,7 +95,7 @@ npm run db:setup
 npm run smoke
 ```
 
-Record the candidate commit and tarball integrity separately. A local 0.9.0 manifest is not evidence
+Record the candidate commit and tarball integrity separately. A local 0.9.1 manifest is not evidence
 that the registry artifact exists or contains the same files. The same smoke runs against a packed
 candidate and, after publication, the registry version. See the
 [0.8.0 product-quality guide](https://github.com/nestarc/nestjs-audit-log/blob/v0.8.0/docs/product-quality.md) for the additional public APIs.

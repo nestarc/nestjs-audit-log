@@ -1,6 +1,6 @@
 # Atomic audit delivery through Outbox
 
-This example targets **`@nestarc/audit-log@0.9.0`** with exact **`@nestarc/outbox@0.4.1`**.
+This example targets **`@nestarc/audit-log@0.9.1`** with exact **`@nestarc/outbox@0.4.1`**.
 It uses the Outbox registry package, not an Outbox checkout. Registry installation is for after
 publication; before publication, use the [candidate procedure](#verify-a-candidate-before-publication).
 `createOutboxAuditDelivery()` is introduced in 0.9.0 and is absent from 0.8.0.
@@ -20,7 +20,7 @@ whose user can create and drop schemas. Each run creates a random schema, uses i
 producer and receiver tables, and removes that schema in `finally`. It does not clear existing
 tables. A forcibly terminated process can leave its `audit_outbox_demo_*` schema behind.
 
-After 0.9.0 is published, copy this directory to an isolated workspace and run:
+After 0.9.1 is published, copy this directory to an isolated workspace and run:
 
 ```bash
 npm install --strict-peer-deps
@@ -28,7 +28,7 @@ export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/audit_demo
 npm run smoke
 ```
 
-The manifest pins audit-log 0.9.0, Outbox 0.4.1, and the companion dependency tuple. Keep the
+The manifest pins audit-log 0.9.1, Outbox 0.4.1, and the companion dependency tuple. Keep the
 lockfile produced in your copied consumer workspace when reproducing a run. `npm run smoke`
 generates a Prisma 7 client, compiles the consumer, and runs it against PostgreSQL.
 
@@ -43,7 +43,7 @@ npm run build
 npm pack --ignore-scripts --pack-destination /tmp
 
 # In a separate copy of examples/atomic-outbox:
-export AUDIT_LOG_TARBALL=/tmp/nestarc-audit-log-0.9.0.tgz
+export AUDIT_LOG_TARBALL=/tmp/nestarc-audit-log-0.9.1.tgz
 npm install --save-exact --strict-peer-deps "$AUDIT_LOG_TARBALL"
 export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/audit_demo
 npm run smoke
